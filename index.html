@@ -914,6 +914,38 @@ function answer(q){
 
  /* 2b. intenção clara ANTES do sim/não pendente: negação, contato, orçamento e compra
     nunca caem na resposta genérica nem são engolidos pelo "quero" de um "sim" */
+ /* PEDIDO COMPOSTO de informação/ação tem prioridade sobre pergunta pendente
+    (26/12/2026, 20h47): "quero saber preço e prazo" / "me passa o WhatsApp e
+    quanto custa" atrás de uma oferta responde TODAS as partes, sem perder
+    nenhuma atrás da pendente nem do primeiro tópico. */
+ {const topicos=[];
+  if(has('preco','preço','custa','custo','orcamento','orçamento','investimento','valor','valores'))topicos.push('preco');
+  if(has('prazo','demora')||phrase('quanto tempo','tempo pra ficar pronto','tempo para ficar pronto','fica pronto em','entrega em quanto'))topicos.push('prazo');
+  if(phrase('como funciona a previa','como funciona a prévia','como funciona','funciona a previa','funciona a prévia')||has('previa','prévia'))topicos.push('previa');
+  if(has('dominio','domínio'))topicos.push('dominio');
+  if(has('mensalidade'))topicos.push('mensalidade');
+  if(has('pagamento','parcela','parcelas','pix','cartao','cartão')||phrase('como paga','como pago','forma de pagamento','formas de pagamento'))topicos.push('pagamento');
+  if(has('google')||phrase('primeiro lugar','primeira pagina','primeira página'))topicos.push('google');
+  if(phrase('ja paguei','já paguei','nao veio nada','não veio nada','fui enganado','fui enganada'))topicos.push('confianca');
+  if(has('whatsapp','telefone','contato')||phrase('passa pro eduardo','passa para o eduardo','passar para o eduardo','falar com o eduardo','falar com ele','chama o eduardo'))topicos.push('whatsapp');
+  const composto=topicos.length>=2&&(s.includes(' e ')||bruto.includes(',')||phrase('tambem','também'))&&
+   !phrase('nao quero previa','não quero previa','sem previa','dispensa a previa','nao preciso de previa','nao quero site','não quero site','so o atendimento','só o atendimento');
+  if(composto){
+   const partes=[];
+   if(topicos.includes('preco'))partes.push('Preço aberto: '+PRECO+', com domínio próprio incluso.');
+   if(topicos.includes('mensalidade'))partes.push('Mensalidade tem sim — é ela que mantém site e atendimento no ar, atualizados e com suporte. Na condição ela fica travada em R$ 200/mês; sem mensalidade eu não consigo prometer.');
+   if(topicos.includes('prazo'))partes.push('Prazo: a prévia sai rápido, montada com o que já tem no seu Instagram. Depois do seu ok, o Eduardo completa as informações e coloca no ar — o que mais demora é o negócio mandar foto, preço e informação quando ele pede, então dia exato ele só promete vendo seu material.');
+   if(topicos.includes('previa'))partes.push('A prévia funciona assim: o Eduardo monta com produtos, fotos e preços reais do seu negócio, você testa no seu celular como cliente e só decide depois de ver funcionando, sem compromisso.');
+   if(topicos.includes('dominio'))partes.push('O domínio é seu: registrado no seu nome depois da primeira parcela, já incluso no valor — a loja mora no endereço dela, não no de plataforma de terceiro.');
+   if(topicos.includes('pagamento'))partes.push('Pagamento o Eduardo acerta com você antes de fechar, sem surpresa — e você só decide depois de testar a prévia funcionando.');
+   if(topicos.includes('google'))partes.push('Google: ninguém garante primeiro lugar — quem promete isso está inventando, porque a posição quem decide é o Google. O que a estrutura te dá é endereço próprio, com produtos, preços e atendimento respondendo na página.');
+   if(topicos.includes('confianca'))partes.push('E sobre já ter pago e não ter vindo nada: sinto muito, essa é a história que mais trava quem já tentou. Aqui você testa a prévia funcionando antes de fechar, com preço aberto e domínio no seu nome depois da primeira parcela — sem pagar no escuro.');
+   if(topicos.includes('whatsapp'))partes.push('E pra falar direto com o Eduardo: WhatsApp profissional (51) 9426-7330. Toca aqui pra '+waA('chamar o Eduardo no WhatsApp',saudacao()+' Eduardo! Vim pelo site da Responde Aí e quero falar com você.')+' que a mensagem já vai pronta.');
+   const txt='Respondo tudo de uma vez, sem enrolação:\n\n'+partes.join('\n\n')+
+    (topicos.includes('whatsapp')?'':'\n\nQuer que eu te passe o caminho pra pedir a prévia ou prefere falar com o Eduardo no WhatsApp?');
+   return say(txt,{topico:'composto',pendente:'previa',
+    simples:partes.join(' '),
+    alt:'Vamos por partes:\n\n'+partes.join('\n\n')});}}
  if(phrase('nao quero mensalidade','sem mensalidade','mensalidade nao','nao quero pagar mensalidade','nao pago mensalidade'))
   return say('Entendo a preocupação — e vou ser direto: mensalidade tem. É ela que mantém site e atendimento no ar, atualizados e com suporte.\n\nNa condição até 15/01/2027 ela fica em R$ 200/mês travado (o normal é R$ 439,99/mês), e a implantação sai por R$ 397,99. Sem mensalidade eu não consigo prometer.\n\nQuer testar a prévia sem compromisso pra ver se vale no seu caso?',
    {topico:'objecao-mensalidade',pendente:'previa',simples:'Mensalidade tem: R$ 200/mês travado até 15/01/2027. Mantém site e atendimento no ar, atualizados e com suporte.'});
