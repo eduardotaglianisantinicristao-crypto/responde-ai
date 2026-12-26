@@ -947,7 +947,8 @@ function answer(q){
    {topico:'preco',pendente:'previa',simples:'A condição especial até 15/01/2027 é R$ 397,99 + R$ 200/mês travado. Depois volta o valor normal.'});
  if(has('suporte')||phrase('atualiza depois','atualizar depois','mudar preco depois','mudar o preco','trocar preco','alterar preco','manutencao','manutenção'))
   return say('Tem suporte sim: a mensalidade mantém a estrutura no ar e atualizada. Mudou preço, produto, serviço ou horário? Você chama o Eduardo e a gente atualiza — você não precisa virar técnico.\n\nQuer ver funcionando na prévia antes de decidir?',
-   {topico:'suporte',pendente:'previa',simples:'A mensalidade inclui manter tudo no ar e atualizado, com suporte do Eduardo.'});
+   {topico:'suporte',pendente:'previa',simples:'A mensalidade inclui manter tudo no ar e atualizado, com suporte do Eduardo.',
+    alt:'Suporte é isso: estrutura no ar, atualizada, e o Eduardo por perto quando precisar ajustar. Quer testar a prévia?'});
  if(phrase('quem e o eduardo','quem é o eduardo','quem e eduardo','quem esta por tras','quem está por trás','tempo de experiencia','tempo de experiência','sua experiencia','sua experiência'))
   return say('O Eduardo é quem monta e acompanha a estrutura do seu negócio, de Alvorada/RS, atendendo online todo o Brasil.\n\nEle prefere mostrar funcionando a prometer: a prévia é sem compromisso e você testa como cliente antes de fechar. Quer pedir a sua ou falar direto com ele no WhatsApp?',
    {topico:'sobre',pendente:'previa',simples:'O Eduardo monta e acompanha tudo, online pra todo o Brasil. A prévia é sem compromisso.'});
@@ -961,8 +962,205 @@ function answer(q){
   return say('Isso aí não é o foco aqui — e prefiro ser direto a te vender o que não é a especialidade.\n\nO que a gente faz é a estrutura que recebe a cliente: site próprio, atendimento respondendo na página 24h e pedido organizado no seu WhatsApp. Se quiser, o Eduardo te confirma no WhatsApp o que ele consegue te ajudar. Quer que eu te passe pra ele?',
    {topico:'fora-de-escopo',pendente:'contato',simples:'O foco é site próprio com atendimento respondendo na página e pedido no seu WhatsApp.'});
 
+
+ /* 2c. perguntas reais de quem contrata (pesquisa 26/12/2026): intenção clara
+    nunca cai no genérico, no preço errado nem no contato errado */
+ if(phrase('ja paguei','já paguei','paguei por um site','paguei e nao','nao veio nada','não veio nada','nao deu retorno','não deu retorno','ja me enganaram','fui enganado','fui enganada'))
+  return say('Sinto muito — essa é a história que mais trava quem já tentou: pagou, a pessoa sumiu ou entregou uma página que nunca trouxe cliente.\n\nAqui o caminho é o contrário: você testa a prévia funcionando, com a cara do seu negócio, antes de fechar qualquer coisa. E o domínio fica registrado no seu nome depois da primeira parcela, não no nome de quem fez.\n\nQuer testar a prévia sem compromisso e julgar pelo que você vê?',
+   {topico:'confianca',pendente:'previa',simples:'Você testa a prévia antes de fechar e o domínio fica no seu nome. Sem pagar no escuro.'});
+ if(phrase('se voces sumirem','se vocês sumirem','voces somem','vocês somem','depois que eu pagar','depois que fecha','e se sumir','vai sumir'))
+  return say('Pergunta justa, e eu não vou te responder com promessa vazia.\n\nO que dá pra conferir: os trabalhos aqui da página, a Lidymodas no ar de verdade, preço aberto e a prévia do seu negócio testada por você antes de fechar. O domínio, depois da primeira parcela, fica registrado no seu nome.\n\nQuer falar direto com o Eduardo antes de qualquer coisa?',
+   {topico:'confianca',pendente:'contato',simples:'Trabalhos pra testar, preço aberto, prévia antes de fechar e domínio no seu nome.'});
+ if(has('cnpj')||phrase('emitem nota','emite nota','nota fiscal','tem nota'))
+  return say('CNPJ e nota quem te confirma certinho é o Eduardo no WhatsApp — eu não passo número de documento por aqui nem invento condição.\n\nO preço segue aberto: '+PRECO+', com prévia sem compromisso antes de fechar. Quer que eu te passe pra ele?',
+   {topico:'confianca',pendente:'contato',simples:'CNPJ e nota o Eduardo confirma no WhatsApp. Preço aberto e prévia sem compromisso.'});
+ if(phrase('por que confiar','porque confiar','posso confiar','nao acredito','não acredito','nao confio','não confio'))
+  return say('Não precisa confiar na minha palavra — confia no que você testa.\n\nAbre os trabalhos aqui da página, entra na Lidymodas que está no ar e pede a prévia do seu negócio: você usa como cliente, no seu celular, sem compromisso, e só fecha se fizer sentido.\n\nQuer pedir a prévia ou falar direto com o Eduardo?',
+   {topico:'confianca',pendente:'previa',simples:'Você testa a prévia sem compromisso antes de fechar. Julga pelo que vê, não por promessa.'});
+ if(phrase('sites que voces','sites que vocês','ja fizeram','já fizeram','que voces ja fizeram','ver os trabalhos','mostra os trabalhos','posso ver')&&!phrase('posso ver a previa','posso ver a prévia'))
+  return say('Pode — e é pra abrir e testar, não só olhar foto.\n\nAqui na página tem os trabalhos: a Lidymodas está no ar de verdade, com link pra entrar como cliente. Os outros são demonstrações com dados reais de cada negócio, pra você ver o padrão.\n\nQuer uma prévia assim, com a cara do seu negócio?',
+   {topico:'exemplos',pendente:'previa',simples:'Os trabalhos estão aqui na página pra abrir e testar. A Lidymodas está no ar de verdade.',
+    alt:'É só rolar a página: tem moda, estética, pet, celular… A Lidymodas abre de verdade pra testar como cliente. Quer uma prévia no padrão do seu negócio?'});
+ if(has('google')||phrase('primeira pagina','primeira página','primeiro lugar','aparecer no google','busca do google'))
+  return say('Vou ser direto: ninguém garante primeiro lugar no Google — quem promete isso está inventando, porque a posição quem decide é o Google.\n\nO que a estrutura te dá é endereço próprio, com seus produtos, preços e atendimento respondendo na página: quem te procurar acha seu negócio organizado, e o link você divulga no Instagram e no WhatsApp.\n\nQuer ver a prévia funcionando antes de decidir?',
+   {topico:'google',pendente:'previa',simples:'Posição no Google ninguém garante. O site é seu endereço próprio, com preço e atendimento na página.',
+    alt:'Segue a mesma verdade: posição no Google ninguém garante. O que você ganha é endereço próprio com preço e atendimento na página. Quer ver a prévia?'});
+ if(phrase('uma vez so','uma vez só','paga todo ano','pagar todo ano','implantacao e','implantação é')||has('implantacao','implantação'))
+  return say('A implantação é a montagem da estrutura — na condição até 15/01/2027, R$ 397,99 (o normal é R$ 850). O que continua todo mês é a mensalidade: R$ 200/mês travado na condição, que mantém site e atendimento no ar, atualizados e com suporte.\n\nQuer testar a prévia antes de fechar?',
+   {topico:'preco',pendente:'previa',simples:'Implantação monta a estrutura; a mensalidade de R$ 200 travado mantém tudo no ar e atualizado.'});
+ if(phrase('taxa escondida','cobra por venda','comissao por venda','comissão por venda','taxa por venda','tem taxa','cobra taxa'))
+  return say('Preço aberto aqui: '+PRECO+'. Comissão por venda não é o modelo — o pedido chega organizado no seu WhatsApp e a venda é sua.\n\nSe aparecer qualquer outra condição no fechamento, quem te explica antes é o Eduardo, sem surpresa. Quer pedir a prévia pra avaliar?',
+   {topico:'preco',pendente:'previa',simples:'O preço é '+PRECO+', sem comissão por venda no modelo. O pedido chega no seu WhatsApp.'});
+ if(phrase('mais barato','fazer mais barato','baixa o preco','baixa o preço','melhora o preco','melhora o preço','faz por menos'))
+  return say('Mais barato que a condição eu não consigo: até 15/01/2027 é R$ 397,99 + R$ 200/mês travado, contra R$ 850 + R$ 439,99/mês do normal.\n\nO que eu consigo é você não decidir no escuro: testa a prévia sem compromisso e só fecha se fizer sentido. Quer pedir a sua?',
+   {topico:'objecao-preco',pendente:'previa',simples:'A condição até 15/01/2027 já é o menor preço: R$ 397,99 + R$ 200/mês travado. Prévia sem compromisso antes.'});
+ if(phrase('300 reais','por 300','fazem por menos','outro faz','outra pessoa faz','achei quem faz'))
+  return say('Pode ser que faça — e vale comparar o que entra em cada um.\n\nAqui não é só uma página bonita: é site próprio com domínio no seu nome, catálogo com seus preços e atendimento respondendo a cliente dentro da página 24h, com o pedido organizado no seu WhatsApp. E você testa a prévia funcionando antes de fechar.\n\nQuer comparar vendo a prévia do seu negócio, sem compromisso?',
+   {topico:'objecao-preco',pendente:'previa',simples:'Aqui entra site, domínio no seu nome e atendimento respondendo 24h na página. Você testa a prévia antes de fechar.'});
+ if(phrase('depois de janeiro','depois do dia 15','acabou a promocao','acabou a promoção','volta pra quanto','volta para quanto','preco depois','preço depois'))
+  return say('Depois de 15/01/2027 volta o valor normal, sem prorrogar: R$ 850 de implantação + R$ 439,99/mês.\n\nAté lá vale a condição: R$ 397,99 + R$ 200/mês travado. Quer aproveitar pedindo a prévia sem compromisso?',
+   {topico:'preco',pendente:'previa',simples:'Depois de 15/01/2027 volta o normal: R$ 850 + R$ 439,99/mês. Até lá, R$ 397,99 + R$ 200/mês travado.'});
+ if(phrase('mensalidade aumenta','aumenta depois','vai aumentar','preco sobe','preço sobe','reajuste'))
+  return say('Na condição até 15/01/2027 a mensalidade fica travada em R$ 200/mês — é esse o sentido do “travado”. O valor normal, fora da condição, é R$ 439,99/mês.\n\nQuer testar a prévia antes de decidir?',
+   {topico:'preco',pendente:'previa',simples:'Na condição, a mensalidade fica travada em R$ 200/mês. Fora dela, o normal é R$ 439,99/mês.'});
+ if(phrase('total no primeiro ano','primeiro ano','quanto da no ano','quanto dá no ano','custo no ano'))
+  return say('Fazendo a conta aberta na condição: R$ 397,99 de implantação + 12 meses de R$ 200 = R$ 2.797,99 no primeiro ano, com domínio próprio incluso no seu nome.\n\nE você só fecha depois de testar a prévia sem compromisso. Quer pedir a sua?',
+   {topico:'preco',pendente:'previa',simples:'Na condição, o primeiro ano soma R$ 397,99 + 12× R$ 200 = R$ 2.797,99, domínio incluso.'});
+ if(phrase('tudo adiantado','pagar adiantado','pago antes','pagar antes','em etapas','por etapas','conforme entrega','vejo antes de pagar','ver antes de pagar'))
+  return say('Você não decide no escuro: primeiro o Eduardo monta a prévia, você testa como cliente no seu celular, sem compromisso, e só fecha se fizer sentido.\n\nA forma certinha do pagamento quem acerta com você é ele no WhatsApp, antes de qualquer assinatura. Quer pedir a prévia?',
+   {topico:'pagamento',pendente:'previa',simples:'Prévia primeiro, sem compromisso. Pagamento o Eduardo acerta com você antes de fechar.',
+    alt:'O caminho é esse mesmo: prévia testada por você primeiro, e o pagamento acertado com o Eduardo antes de fechar. Quer pedir a prévia?'});
+ if(phrase('nao conseguir pagar','não conseguir pagar','atrasar a mensalidade','atrasar o pagamento','sai do ar se','se eu atrasar'))
+  return say('Isso quem te explica certinho, antes de fechar, é o Eduardo — não vou inventar regra de atraso aqui.\n\nO que é aberto: '+PRECO+', e prévia sem compromisso antes de qualquer decisão. Quer que eu te passe pra ele?',
+   {topico:'pagamento',pendente:'contato',simples:'Regra de atraso o Eduardo explica antes de fechar. Preço aberto e prévia sem compromisso.'});
+ if(phrase('preciso mandar','que eu mando','o que mando','que material','qual material','precisa de mim','precisa do que'))
+  return say('Pouca coisa: o @ do seu negócio já adianta, porque a prévia é montada com o que tem no seu Instagram — fotos, produtos e preços reais.\n\nO que faltar, o Eduardo pede na hora de completar. Quer mandar seu @ e pedir a prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'Com seu @ já dá pra montar a prévia com fotos e preços do seu Instagram. O resto o Eduardo pede depois.'});
+ if(phrase('quem escreve','escreve os textos','separa as fotos','quem faz os textos','quem monta os textos'))
+  return say('A prévia nasce com a cara do seu negócio: fotos e preços reais do seu Instagram, organizados na página. Você olha, testa como cliente e diz o que ajustar.\n\nNão precisa você escrever texto de site nem virar técnico. Quer ver a sua prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'A prévia usa suas fotos e preços reais, organizados. Você testa e pede ajuste, sem precisar escrever site.'});
+ if(phrase('quantas paginas','quantas páginas','numero de paginas','número de páginas'))
+  return say('A estrutura é a página completa do seu negócio: vitrine com produtos ou serviços e preços, atendimento respondendo dentro dela e pedido organizado no seu WhatsApp — do jeito que os trabalhos aqui da página mostram.\n\nDetalhe do seu caso o Eduardo confirma com você. Quer ver a prévia com a cara do seu negócio?',
+   {topico:'como-funciona',pendente:'previa',simples:'É a página completa do negócio: vitrine, preços, atendimento respondendo e pedido no seu WhatsApp.'});
+ if(phrase('rodadas de ajuste','quantos ajustes','posso pedir ajuste','pedir alteracao','pedir alteração','mudar depois de pronto'))
+  return say('Você testa a prévia como cliente e aponta o que quer ajustar — a ideia é aprovar vendo funcionando, não no escuro.\n\nQuantidade e detalhe de ajuste quem combina com você é o Eduardo, sem surpresa. Quer pedir a prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'Você testa a prévia e pede os ajustes vendo funcionando. O detalhe o Eduardo combina com você.'});
+ if(phrase('fotos do meu instagram','fotos do instagram','usa minhas fotos','usam as fotos','foto do meu perfil'))
+  return say('Usa sim — a prévia é montada com o que já tem no seu Instagram: fotos reais, produtos e preços do seu negócio. Nada de foto genérica de banco de imagem fingindo ser sua loja.\n\nQuer mandar seu @ pra ele montar?',
+   {topico:'como-funciona',pendente:'previa',simples:'A prévia usa suas fotos e preços reais do Instagram.'});
+ if(has('logo','logotipo','logomarca'))
+  return say('A estrutura é montada com a cara e a marca do seu negócio. Se você ainda não tem logo, fala com o Eduardo que ele te diz o melhor caminho pro seu caso — eu não vou prometer um serviço que não confirmei.\n\nQuer pedir a prévia ou falar com ele?',
+   {topico:'como-funciona',pendente:'previa',simples:'A página usa a marca do seu negócio. Sem logo, o Eduardo confirma o caminho com você.'});
+ if(phrase('produtos com preco','produtos com preço','colocar meus produtos','colocar produtos','meus produtos no site','catalogo com preco','catálogo com preço'))
+  return say('Dá sim — é o coração da estrutura: seus produtos ou serviços com foto e preço real na página, pra cliente ver sem precisar perguntar e esperar.\n\nE o atendimento responde dúvida dentro da página, com o pedido chegando organizado no seu WhatsApp. Quer ver na prévia do seu negócio?',
+   {topico:'como-funciona',pendente:'previa',simples:'Seus produtos com foto e preço na página, atendimento respondendo e pedido no seu WhatsApp.'});
+ if(phrase('compra no site','comprar no site','compra direto','cai no meu whatsapp','fecha no whatsapp','pedido chega','chega como','como chega o pedido','como recebo o pedido'))
+  return say('A cliente vê produtos e preços na sua página, é atendida na hora pelo atendimento do site e monta o pedido ali. O pedido chega organizado no seu WhatsApp — item, quantidade e dados — e a conversa continua com você, pessoa de verdade.\n\nNão é robô respondendo dentro do seu WhatsApp. Quer testar isso na prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'A cliente monta o pedido na página e ele chega organizado no seu WhatsApp, pra você continuar a conversa.',
+    alt:'Isso mesmo: pedido montado na página, organizado no seu WhatsApp, e a conversa continua com você. Quer testar na prévia?'});
+ if(phrase('funciona no celular','abre no celular','pelo celular','no telefone da cliente','funciona no telefone'))
+  return say('Funciona — a página é feita pra abrir no celular da cliente, que é onde ela está. Você mesmo testa a prévia no seu celular, como cliente, antes de fechar.\n\nQuer pedir a sua?',
+   {topico:'como-funciona',pendente:'previa',simples:'A página abre no celular da cliente. Você testa a prévia no seu celular antes de fechar.'});
+ if(has('aplicativo','app')||phrase('vira aplicativo','tem aplicativo','baixa o aplicativo','instalar o aplicativo'))
+  return say('O que você ganha é a página do seu negócio abrindo no celular da cliente, com atendimento respondendo nela — sem ela precisar baixar nada pra ser atendida.\n\nDetalhe de aplicativo no seu caso quem confirma é o Eduardo. Quer ver a prévia funcionando?',
+   {topico:'como-funciona',pendente:'previa',simples:'É página que abre no celular da cliente, sem baixar nada. Aplicativo o Eduardo confirma no seu caso.'});
+ if(phrase('agendar horario','agendar horário','agendamento','marcar horario','marcar horário','agenda online','agenda pelo','agenda no site','agendar pelo'))
+  return say('Pra negócio de serviço, o atendimento responde dúvida na página e encaminha o agendamento organizado pro seu WhatsApp — a cliente não fica esperando você responder pra saber preço e disponibilidade.\n\nO detalhe da sua agenda o Eduardo monta no seu caso. Quer ver a prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'O atendimento responde na página e o agendamento chega organizado no seu WhatsApp.'});
+ if(has('carrinho','sacola'))
+  return say('A cliente monta o pedido na página, com os itens dela, e ele chega organizado no seu WhatsApp pra você fechar a conversa.\n\nVocê testa esse caminho na prévia, como cliente, antes de decidir. Quer pedir a sua?',
+   {topico:'como-funciona',pendente:'previa',simples:'A cliente monta o pedido na página e ele chega organizado no seu WhatsApp.'});
+ if(phrase('cliente paga','como paga','paga no site','pagamento no site','recebo como','como recebo'))
+  return say('O fechamento continua com você: o pedido chega organizado no seu WhatsApp e você combina o pagamento com a cliente do seu jeito, na conversa.\n\nO atendimento do site cuida da dúvida e do pedido; quem fecha a venda é você. Quer testar na prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'O pedido chega no seu WhatsApp e você combina o pagamento com a cliente na conversa.'});
+ if(phrase('pergunta preco','pergunta preço','perguntam preco','perguntam preço','pergunta o preco','pergunta valor','toda hora perguntando','vive perguntando'))
+  return say('É exatamente essa dor que a estrutura resolve: sua cliente vê o preço na página e o atendimento responde na hora, 24h, sem você parar o que está fazendo. O pedido chega organizado no seu WhatsApp.\n\nQuer ver isso funcionando numa prévia do seu negócio?',
+   {topico:'como-funciona',pendente:'previa',simples:'Preço na página e atendimento respondendo na hora: você para de responder a mesma pergunta.'});
+ if(phrase('garante que','vou vender mais','vender mais','garantia de venda','garante venda'))
+  return say('Não garanto — e desconfia de quem garante venda sem conhecer seu negócio.\n\nO concreto é: cliente atendida na hora com preço na página e pedido organizado no seu WhatsApp, e você testa a prévia sem compromisso antes de fechar. Quer testar?',
+   {topico:'resultado',pendente:'previa',simples:'Sem garantia de venda inventada. Você testa a prévia sem compromisso e julga.'});
+ if(phrase('ja tenho insta','tenho insta','so insta','só insta','uso insta'))
+  return say('Ótimo — e o Instagram continua sendo sua vitrine de alcance. O que muda é o resto do caminho: hoje quem chega no seu perfil pergunta preço e espera você responder; com a estrutura, a cliente abre seu site, vê produtos e preços e o atendimento responde na hora, 24h, dentro da página. O pedido chega organizado no seu WhatsApp.\n\nUm não substitui o outro: o Instagram traz a pessoa, o site atende e organiza a venda. Quer ver como ficaria no seu negócio? A prévia é sem compromisso.',
+   {topico:'objecao-instagram',pendente:'previa',simples:'O Instagram traz a cliente; o site atende ela na hora e organiza o pedido no seu WhatsApp. Um completa o outro.'});
+ if(phrase('so usa instagram','só usa instagram','publico so','público só','cliente so usa','clientes so usam'))
+  return say('Mesmo que seu público viva no Instagram, o caminho trava no mesmo lugar: ela vê o produto, pergunta preço e espera você responder.\n\nCom a estrutura, o Instagram continua trazendo a pessoa — e o site atende ela na hora, com preço na página e pedido organizado no seu WhatsApp. Um completa o outro. Quer ver como ficaria no seu negócio?',
+   {topico:'objecao-instagram',pendente:'previa',simples:'O Instagram traz a cliente; o site atende na hora e organiza o pedido. Um completa o outro.'});
+ if(phrase('nao tenho tempo','não tenho tempo','sem tempo pra','falta de tempo','muito corrido','vida corrida'))
+  return say('É justamente pra quem não tem tempo: hoje você para o que está fazendo pra responder preço e horário no direct. Com a estrutura, o atendimento responde na página 24h e o pedido chega organizado no seu WhatsApp.\n\nAtualização de preço e produto você pede pro Eduardo — não vira mais uma tarefa sua. Quer testar a prévia?',
+   {topico:'objecao-tempo',pendente:'previa',simples:'O atendimento responde sozinho na página e atualização você pede pro Eduardo. Menos tarefa pra você.'});
+ if(phrase('nao entendo de tecnologia','não entendo de tecnologia','nao entendo nada','não entendo nada','sou leigo','sou leiga','nao sei mexer','não sei mexer','vou conseguir'))
+  return say('Vai conseguir, porque você não precisa mexer em tecnologia: o Eduardo monta, coloca no ar e atualiza quando você pedir. Seu trabalho continua sendo atender sua cliente no WhatsApp, com o pedido já organizado.\n\nE você testa a prévia no seu celular antes de fechar. Quer pedir a sua?',
+   {topico:'objecao-tecnologia',pendente:'previa',simples:'Você não mexe em tecnologia: o Eduardo monta e atualiza. Você atende no WhatsApp com o pedido organizado.'});
+ if(phrase('so no bairro','só no bairro','vendo no bairro','so na minha cidade','só na minha cidade','cliente do bairro','atendo so aqui','atendo só aqui'))
+  return say('Mesmo vendendo só no bairro, sua cliente pergunta preço no celular antes de sair de casa — e hoje espera você responder. Com a página, ela vê preço, é atendida na hora e o pedido chega organizado no seu WhatsApp.\n\nVocê testa a prévia sem compromisso e julga no seu caso. Quer pedir?',
+   {topico:'objecao-tamanho',pendente:'previa',simples:'Cliente do bairro também pergunta preço no celular. A página atende na hora e organiza o pedido.'});
+ if(phrase('vale a pena','negocio pequeno','negócio pequeno','loja pequena','empresa pequena','sou pequeno','sou pequena','comecando agora','começando agora'))
+  return say('Pra negócio pequeno é onde a conta aparece: cliente perguntando preço fora de hora e esperando resposta é venda esfriando. A estrutura atende na hora, 24h, e organiza o pedido no seu WhatsApp.\n\nMas não decide pela minha palavra: testa a prévia sem compromisso e julga vendo funcionar. Quer pedir?',
+   {topico:'objecao-tamanho',pendente:'previa',simples:'Cliente esperando resposta é venda esfriando. Você testa a prévia sem compromisso e julga vendo.'});
+ if(phrase('mais velho','mais velha','cliente idoso','clientes idosos','publico mais velho','público mais velho'))
+  return say('A página é simples de usar no celular: produto, preço e atendimento respondendo em linguagem de gente, sem menu infinito. E quem preferir falar com pessoa cai no seu WhatsApp, com o pedido organizado.\n\nVocê testa como cliente na prévia e vê se funciona pro seu público. Quer pedir?',
+   {topico:'objecao-publico',pendente:'previa',simples:'Página simples no celular, preço visível e caminho pro seu WhatsApp pra quem prefere pessoa.'});
+ if(phrase('falar com minha esposa','falar com meu marido','falar com meu socio','falar com meu sócio','falar com minha socia','falar com minha sócia','consultar minha esposa','decidir com'))
+  return say('Faz bem decidir junto. Guarda o essencial pra mostrar: preço aberto de '+PRECO+', domínio no seu nome e prévia sem compromisso pra vocês testarem como cliente antes de fechar.\n\nQuer que eu te passe o contato do Eduardo pra vocês chamarem quando decidirem?',
+   {topico:'objecao-pensar',pendente:'contato',simples:'Preço aberto, domínio no seu nome e prévia sem compromisso pra decidirem vendo funcionar.'});
+ if(phrase('se nao vender','se não vender','nao vender nada','não vender nada','se nao der resultado','se não der resultado','nao der retorno','não der retorno'))
+  return say('Promessa de venda eu não faço — quem promete sem conhecer seu negócio está inventando.\n\nO que dá pra conferir antes de fechar é concreto: cliente atendida na hora, preço na página e pedido organizado no seu WhatsApp, testando a prévia sem compromisso. Se não fizer sentido vendo funcionando, você não fecha. Quer testar?',
+   {topico:'resultado',pendente:'previa',simples:'Sem promessa de venda. Você testa a prévia sem compromisso e só fecha se fizer sentido.'});
+ if(phrase('inventar preco','inventar preço','preco errado','preço errado','responder errado','falar errado','errar o preco','errar o preço'))
+  return say('O atendimento responde com os dados reais do seu negócio — seus produtos, seus preços, suas regras. O que não estiver nos dados, ele não inventa: encaminha pra você no WhatsApp.\n\nÉ assim que eu respondo aqui também. Quer ver isso na prévia do seu negócio?',
+   {topico:'robo',pendente:'previa',simples:'O atendimento usa seus dados reais e não inventa o que não sabe: encaminha pra você.'});
+ if(phrase('nao sabe responder','não sabe responder','perguntar algo que','nao souber','não souber','fora do roteiro'))
+  return say('Se a cliente perguntar algo fora dos dados do seu negócio, o atendimento não chuta: ele encaminha a conversa pra você no WhatsApp, em vez de inventar resposta.\n\nO repetido — preço, horário, disponibilidade — ele resolve na hora, 24h. Quer testar na prévia?',
+   {topico:'robo',pendente:'previa',simples:'O que o atendimento não sabe, ele encaminha pra você em vez de inventar.'});
+ if(has('madrugada')||phrase('fora de hora','fora do horario','fora do horário','de noite','a noite','à noite'))
+  return say('Responde sim — de madrugada, domingo, feriado. É esse o ponto: a cliente pergunta preço às 23h e é atendida na hora, em vez de esperar você acordar e ela já ter comprado em outro lugar.\n\nO pedido chega organizado no seu WhatsApp pra você ver quando acordar. Quer ver funcionando na prévia?',
+   {topico:'horario',pendente:'previa',simples:'O atendimento responde 24h, inclusive de madrugada. O pedido chega organizado no seu WhatsApp.'});
+ if(phrase('perceber que e robo','perceber que é robô','saber que e robo','saber que é robô','parecer robo','parecer robô','espantar cliente','odeia robo','odeia robô'))
+  return say('O atendimento não finge ser você: ele responde o básico na página — preço, horário, disponibilidade — e o pedido chega no seu WhatsApp pra conversa de verdade ser com você.\n\nCliente espanta é com espera e menu infinito, não com resposta na hora. Quer testar como cliente na prévia?',
+   {topico:'robo',pendente:'previa',simples:'O atendimento responde o básico na página sem fingir ser você; a conversa de verdade é no seu WhatsApp.'});
+ if(phrase('sabe responder','responde preco','responde preço','responde tamanho','responde entrega','responde horario','responde horário'))
+  return say('Responde o que sua cliente mais pergunta — preço, horário, disponibilidade e as regras do seu negócio — com os dados reais que você passar. O que fugir disso, encaminha pra você no WhatsApp em vez de inventar.\n\nQuer ver respondendo na prévia do seu negócio?',
+   {topico:'robo',pendente:'previa',simples:'Responde preço, horário e disponibilidade com seus dados reais. O resto encaminha pra você.'});
+ if(has('reclamacao','reclamação','reclamar','cliente irritada','cliente irritado'))
+  return say('Reclamação é conversa de gente: o atendimento não tenta resolver no automático nem inventa status — ele encaminha pra você no WhatsApp, que é onde você acolhe e resolve.\n\nO automático cuida do repetido; o delicado fica com você. Quer ver a estrutura na prévia?',
+   {topico:'robo',pendente:'previa',simples:'Reclamação vai pra você no WhatsApp. O automático cuida do repetido, sem inventar.'});
+ if(phrase('quem atualiza','atualiza o site','alimentam o site','alimenta o site','quem alimenta','adicionar produto','produto novo','trocar preco','trocar preço','quem troca','preco muda','preço muda','mudou o preco','mudou o preço'))
+  return say('Quem atualiza é o Eduardo: mudou preço, entrou produto novo, mudou horário? Você chama no WhatsApp e a gente atualiza — você não precisa virar técnico nem alimentar site.\n\nÉ pra isso que serve a mensalidade: estrutura no ar, atualizada e com suporte. Quer ver funcionando na prévia?',
+   {topico:'suporte',pendente:'previa',simples:'Atualização de preço e produto você pede pro Eduardo. A mensalidade mantém tudo no ar e atualizado.',
+    alt:'Isso fica com o Eduardo: você pede a mudança no WhatsApp e a estrutura é atualizada. Quer testar a prévia?'});
+ if(phrase('sair do ar','site cair','site fora do ar','der problema','deu problema','quem resolve','se quebrar'))
+  return say('Problema na estrutura é com o Eduardo: a mensalidade mantém o site no ar, atualizado e com suporte — você chama no WhatsApp e ele resolve, sem você virar técnico.\n\nQuer ver a estrutura funcionando na prévia antes de decidir?',
+   {topico:'suporte',pendente:'previa',simples:'A mensalidade inclui manter tudo no ar com suporte do Eduardo.'});
+ if(has('hospedagem'))
+  return say('Você não precisa contratar hospedagem por fora nem entender disso: a estrutura fica no ar com a mensalidade, atualizada e com suporte. E o domínio próprio é incluso, registrado no seu nome depois da primeira parcela.\n\nQuer pedir a prévia pra ver funcionando?',
+   {topico:'dominio',pendente:'previa',simples:'Hospedagem e estrutura ficam no ar com a mensalidade. O domínio é incluso e registrado no seu nome.'});
+ if(phrase('trocar de fornecedor','levo o site','levar o site','site embora','se eu sair','perco o dominio','perco o domínio'))
+  return say('O endereço é seu: domínio próprio incluso, registrado no seu nome depois da primeira parcela — não fica preso no nome de quem fez.\n\nCondição de saída e cancelamento quem te explica certinho, antes de fechar, é o Eduardo. Quer falar com ele ou testar a prévia primeiro?',
+   {topico:'dominio',pendente:'previa',simples:'O domínio fica registrado no seu nome. Saída e cancelamento o Eduardo explica antes de fechar.'});
+ if(phrase('ja tenho dominio','já tenho domínio','tenho dominio','tenho domínio','usar o meu dominio','usar meu dominio'))
+  return say('Se você já tem domínio, fala com o Eduardo que ele confirma o caminho pra usar o seu — eu não vou inventar o processo aqui.\n\nSe não tivesse, o domínio próprio já vem incluso, registrado no seu nome depois da primeira parcela. Quer que eu te passe pra ele?',
+   {topico:'dominio',pendente:'contato',simples:'Domínio que você já tem, o Eduardo confirma como usar. Se não tivesse, vem incluso no seu nome.'});
+ if(phrase('catalogo do whatsapp','catálogo do whatsapp','catalogo no whatsapp','catálogo no whatsapp'))
+  return say('O catálogo do WhatsApp ajuda quem já está falando com você. A estrutura pega antes: a cliente abre sua página, vê produto e preço, é atendida na hora pelo atendimento do site e o pedido chega organizado no seu WhatsApp.\n\nUm não briga com o outro. Quer ver como ficaria no seu negócio?',
+   {topico:'objecao-plataforma',pendente:'previa',simples:'O catálogo ajuda na conversa; a página atende antes, com preço visível e pedido organizado no seu WhatsApp.'});
+ if(phrase('cadastra os produtos','cadastrar os produtos','cadastro de produto','quem cadastra','subir os produtos','colocar no catalogo','colocar no catálogo'))
+  return say('A prévia já nasce montada com seus produtos e preços reais do Instagram — você não cadastra nada pra testar. Depois, produto novo ou preço mudado você pede pro Eduardo atualizar.\n\nQuer mandar seu @ e ver a prévia?',
+   {topico:'suporte',pendente:'previa',simples:'A prévia nasce com seus produtos reais. Atualização depois você pede pro Eduardo.'});
+ if(has('estoque'))
+  return say('Controle de estoque quem te confirma no seu caso é o Eduardo — eu não vou prometer uma função que não confirmei.\n\nO que a estrutura faz: vitrine com seus produtos e preços, atendimento respondendo na página e pedido organizado no seu WhatsApp. Quer que eu te passe pra ele ou prefere a prévia primeiro?',
+   {topico:'como-funciona',pendente:'contato',simples:'Estoque o Eduardo confirma no seu caso. A estrutura é vitrine, atendimento na página e pedido no seu WhatsApp.'});
+ if(has('frete')||phrase('como fica a entrega','entrega e o frete','taxa de entrega','valor da entrega'))
+  return say('A regra de entrega é a do seu negócio: o atendimento responde a cliente com as suas condições — área, taxa e prazo que você passar — em vez de inventar.\n\nO detalhe da sua operação o Eduardo monta com você. Quer ver na prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'O atendimento responde entrega com as suas regras reais, sem inventar taxa nem prazo.'});
+ if(has('cupom')||phrase('colocar promocao','colocar promoção','fazer promocao','fazer promoção','promocao no site','promoção no site'))
+  return say('Promoção e cupom do seu negócio entram na página do seu jeito — a Lidymodas, que está no ar, tem cupom de primeira compra, por exemplo.\n\nVocê vê como fica na prévia, sem compromisso. Quer pedir a sua?',
+   {topico:'como-funciona',pendente:'previa',simples:'Promoção e cupom do seu negócio aparecem na página, como na Lidymodas que está no ar.'});
+ if(phrase('quantos produtos','muitos produtos','da conta','dá conta','limite de produtos'))
+  return say('A vitrine é montada com o catálogo real do seu negócio — os trabalhos aqui da página mostram o padrão, com dezenas de peças e preços reais.\n\nSeu volume exato o Eduardo confirma olhando seu perfil. Quer mandar seu @ pra prévia?',
+   {topico:'como-funciona',pendente:'previa',simples:'A vitrine usa seu catálogo real. Seu volume o Eduardo confirma olhando seu perfil.',
+    alt:'Catálogo grande entra do mesmo jeito: vitrine com seus produtos e preços reais. O Eduardo confirma seu volume pelo perfil. Quer mandar seu @?'});
+ if(phrase('quantos dias','essa semana','da tempo','dá tempo','preciso urgente','com urgencia','com urgência'))
+  return say('A prévia sai rápido, montada com o que já tem no seu Instagram — o que mais demora é o negócio mandar foto, preço e informação quando o Eduardo pede.\n\nPrazo exato eu não prometo sem ver seu material. Quer adiantar mandando seu @?',
+   {topico:'prazo',pendente:'previa',simples:'A prévia sai rápido com seu material do Instagram. Prazo exato depende das informações do negócio.',
+    alt:'Começando pela prévia, você já vê funcionando antes de fechar. O prazo final depende do material que você mandar. Quer pedir?'});
+ if(phrase('demoram pra responder','demora pra responder','ninguem responde','ninguém responde','responder hein'))
+  return say('Desculpa a demora — e repara: é exatamente esse problema que a estrutura resolve pro seu negócio, com atendimento respondendo na página na hora, a qualquer hora.\n\nMe conta o que você precisa: preço, prévia ou falar direto com o Eduardo?',
+   {topico:'reclamacao',pendente:'topicos',simples:'Desculpa a demora. Posso falar de preço, prévia ou te passar pro Eduardo.'});
+ if(phrase('para de me empurrar','para de empurrar','nao me empurra','não me empurra','chega de propaganda','nao quero propaganda','não quero propaganda'))
+  return say('Tem razão, paro por aqui — nada de empurrar. Se um dia quiser ver a prévia sem compromisso, é só voltar.\n\nA condição de R$ 397,99 + R$ 200/mês vale até 15/01/2027, só pra você guardar.',
+   {topico:'despedida',simples:'Paro por aqui, sem insistência. Se quiser um dia, a prévia é sem compromisso.'});
+ if(phrase('quero ver a previa','quero ver essa previa','quero ver a prévia','quero ver essa prévia','mostra a previa','mostra a prévia'))
+  return acaoPrevia();
+ if(phrase('depois eu vejo','agora nao da','agora não dá','deixa pra depois','depois a gente ve','depois a gente vê'))
+  return say('Sem pressa, de verdade. Só guarda a data: a condição de R$ 397,99 + R$ 200/mês travado vale até 15/01/2027.\n\nQuando quiser, o Eduardo monta a prévia e você testa sem compromisso. Quer que eu te passe o contato dele pra você guardar?',
+   {topico:'objecao-pensar',pendente:'contato',simples:'Pensa com calma. A condição especial vale até 15/01/2027 e a prévia é sem compromisso.',
+    alt:'Combinado, pensa com calma. A prévia continua sem compromisso quando quiser, e a condição especial vale até 15/01/2027. Quer guardar o contato do Eduardo?'});
+ if(s.trim()==='entendi'||s.trim()==='hmm'||s.trim()==='hum'||phrase('entendi sim','ta entendi','tá entendi'))
+  return say('Boa. Quer que eu te passe o caminho pra pedir a prévia sem compromisso, ou prefere saber mais alguma coisa antes?',
+   {topico:'conversa',pendente:'previa',simples:'Posso te passar pra prévia ou responder outra dúvida.'});
+
  /* 3. resposta à pergunta que o chat fez: sim executa, não encerra sem insistir */
- const topicoNaFrase=has('preco','custa','valor','valores','orcamento','investimento','prazo','instagram','site','plataforma','dominio','pix','cartao','parcela','parcelas','boleto','desconto','promocao','oferta','mensalidade','robo','humano','atendente','eduardo','dono','whatsapp','telefone','contato','area','nicho','funciona','caro','dinheiro','grana','pensar','exemplo','exemplos','trabalhos','garantia','resultado','cancelar','previa','fechar','contratar','comecar','link','suporte','atendimento');
+ const topicoNaFrase=has('preco','custa','valor','valores','orcamento','investimento','prazo','instagram','site','plataforma','dominio','pix','cartao','parcela','parcelas','boleto','desconto','promocao','oferta','mensalidade','robo','humano','atendente','eduardo','dono','whatsapp','telefone','contato','area','nicho','funciona','caro','dinheiro','grana','pensar','exemplo','exemplos','trabalhos','garantia','resultado','cancelar','previa','fechar','contratar','comecar','link','suporte','atendimento','logo','google','cnpj','nota','estoque','frete','carrinho','aplicativo','app','madrugada','tecnologia','tempo','esposa','marido','socio','bairro','taxa','hospedagem','fornecedor','cupom','produto','produtos','foto','fotos','texto','textos','paginas','ajuste','ajustes','material','reclamacao','entendi');
  const disseSim=palavras.length<=5&&!topicoNaFrase&&(has('sim','quero','bora','pode','beleza','fechou','aham','uhum','claro','manda','mostra','top','show','perfeito','ok')||phrase('pode ser','quero sim','bora la','vamos la','isso ai','ta bom','tá bom'));
  const disseNao=palavras.length<=5&&!topicoNaFrase&&(has('nao','nunca','jamais')||phrase('agora nao','deixa pra depois','depois eu vejo'));
  if(phrase('nao sei','não sei'))
@@ -995,7 +1193,7 @@ function answer(q){
   {topico:'despedida',simples:'Sem problema. Fico por aqui se precisar.'});
 
  /* 4. @ dito na conversa: já adianta o caminho com o @ na mensagem */
- if(mHandle&&(has('instagram','perfil','arroba')||palavras.length<=3))
+ if(mHandle&&(has('instagram','perfil','arroba','insta')||palavras.length<=3))
   return say('Perfeito, anotei seu @: '+MEM.handle+'.\n\nToca aqui pra '+waA('chamar o Eduardo no WhatsApp')+' que a mensagem já vai com seu @ — ele olha seu perfil e monta a prévia pra você testar sem compromisso.',
    {topico:'previa',pendente:'previa',simples:'Com seu @ anotado, é só tocar no link do WhatsApp: a mensagem já vai pronta pro Eduardo montar a prévia.'});
 
@@ -1029,13 +1227,15 @@ function answer(q){
    {topico:'objecao-instagram',pendente:'previa',simples:'O Instagram traz a cliente; o site atende ela na hora e organiza o pedido no seu WhatsApp. Um completa o outro.'});
  if(phrase('ja tenho site','já tenho site','tenho site','ja tenho plataforma','tenho plataforma','uso plataforma','ja uso','linktree','ifood','nuvemshop','shopify','loja integrada','mercado livre','shopee','catalogo do whatsapp','catálogo do whatsapp')||(has('plataforma')&&has('tenho','uso','ja')))
   return say('Aí vale comparar o que você tem hoje: plataforma geralmente é aluguel — você paga todo mês pra usar a estrutura deles, com as regras e o endereço deles.\n\nAqui a estrutura é sua: site próprio com domínio registrado no seu nome, catálogo com seus preços e o atendimento respondendo no site 24h. A mensalidade mantém tudo no ar, atualizado e com suporte — não vou prometer que não tem mensalidade, porque tem.\n\nQuer que o Eduardo olhe o que você tem hoje e te diga, sem compromisso, se vale trocar?',
-   {topico:'objecao-plataforma',pendente:'previa',simples:'Plataforma é aluguel da estrutura dos outros. Aqui o site e o domínio ficam no seu nome, com atendimento respondendo na página. Tem mensalidade, que mantém tudo no ar e atualizado.'});
+   {topico:'objecao-plataforma',pendente:'previa',simples:'Plataforma é aluguel da estrutura dos outros. Aqui o site e o domínio ficam no seu nome, com atendimento respondendo na página. Tem mensalidade, que mantém tudo no ar e atualizado.',
+    alt:'Resumindo a diferença: lá você aluga a estrutura deles; aqui o site e o domínio ficam no seu nome, com atendimento respondendo na página. A mensalidade mantém tudo no ar e atualizado. Quer que o Eduardo compare com o que você tem hoje?'});
  if(has('caro','cara')||phrase('muito caro','ta caro','tá caro','sem dinheiro','sem grana','nao tenho dinheiro','não tenho dinheiro','apertado','apertada'))
   return say('Entendo — e prefiro preço aberto a surpresa depois.\n\nO normal é R$ 850 + R$ 439,99/mês. Até 15/01/2027 sai por R$ 397,99 + R$ 200/mês travado. Baixar além disso eu não consigo, mas você não precisa decidir no escuro: a prévia é sem compromisso e você só fecha se fizer sentido vendo funcionando.\n\nQuer pedir a prévia pra avaliar com calma?',
    {topico:'objecao-preco',pendente:'previa',simples:'O preço é '+PRECO+'. Não baixa além disso, mas a prévia é sem compromisso pra você avaliar antes.'});
  if(phrase('vou pensar','preciso pensar','vou ver','mais tarde','agora nao posso','sem tempo','to sem tempo','estou sem tempo')||has('pensar'))
   return say('Sem pressa, de verdade. Só guarda a data: a condição de R$ 397,99 + R$ 200/mês travado vale até 15/01/2027.\n\nQuando quiser, o Eduardo monta a prévia e você testa sem compromisso. Quer que eu te passe o contato dele pra você guardar?',
-   {topico:'objecao-pensar',pendente:'contato',simples:'Pensa com calma. A condição especial vale até 15/01/2027 e a prévia é sem compromisso.'});
+   {topico:'objecao-pensar',pendente:'contato',simples:'Pensa com calma. A condição especial vale até 15/01/2027 e a prévia é sem compromisso.',
+    alt:'Combinado, pensa com calma. A prévia continua sem compromisso quando quiser, e a condição especial vale até 15/01/2027. Quer guardar o contato do Eduardo?'});
 
  /* 9. pagamento: responder o item perguntado, sem inventar condição */
  if(phrase('chave pix','chave do pix'))
@@ -1056,7 +1256,8 @@ function answer(q){
     alt:'Isso o Eduardo acerta com você no WhatsApp, sem eu inventar nada por aqui. O preço segue aberto: '+PRECO+'. Te passo pra ele?'});
  if(has('cancelar','cancelamento','fidelidade','multa','contrato')||phrase('posso cancelar','tem fidelidade'))
   return say('Condição de cancelamento e contrato quem te explica certinho, antes de você assinar qualquer coisa, é o Eduardo no WhatsApp. Não vou inventar cláusula aqui.\n\nO que eu te garanto por aqui é preço aberto: '+PRECO+', e prévia sem compromisso antes de fechar. Quer falar com ele?',
-   {topico:'contrato',pendente:'contato',simples:'Cancelamento e contrato o Eduardo explica antes de fechar, sem surpresa. A prévia é sem compromisso.'});
+   {topico:'contrato',pendente:'contato',simples:'Cancelamento e contrato o Eduardo explica antes de fechar, sem surpresa. A prévia é sem compromisso.',
+    alt:'Segue o mesmo: cancelamento e contrato explicados pelo Eduardo antes de fechar, sem cláusula inventada por mim. Quer falar com ele?'});
  if(phrase('mensalidade inclui','o que inclui','inclui o que','mensalidade cobre','pra que serve a mensalidade','para que serve a mensalidade')||(has('mensalidade')&&has('inclui','cobre','serve')))
   return say('A mensalidade mantém a estrutura no ar, atualizada e com suporte: site funcionando, atendimento respondendo e o Eduardo por perto quando precisar ajustar.\n\nNa condição até 15/01/2027 ela fica em R$ 200/mês travado (o normal é R$ 439,99/mês). Quer ver funcionando na prévia antes de decidir?',
    {topico:'mensalidade',pendente:'previa',simples:'A mensalidade mantém site e atendimento no ar, atualizados e com suporte. Na condição especial, R$ 200/mês travado.'});
@@ -1064,12 +1265,14 @@ function answer(q){
  /* 10. domínio */
  if(has('dominio','domínio','endereco do site','endereço do site')||phrase('dominio proprio','domínio próprio','meu dominio','no meu nome','fica no meu nome','registrado no meu nome'))
   return say('Sim, domínio próprio incluso — registrado no seu nome depois da primeira parcela. O endereço do site é seu, não emprestado de plataforma.\n\nQuer pedir a prévia pra ver como ficaria com a cara do seu negócio?',
-   {topico:'dominio',pendente:'previa',simples:'O domínio próprio é incluso e registrado no seu nome depois da primeira parcela.'});
+   {topico:'dominio',pendente:'previa',simples:'O domínio próprio é incluso e registrado no seu nome depois da primeira parcela.',
+    alt:'Segue a mesma coisa: domínio próprio incluso, no seu nome depois da primeira parcela. O endereço é seu. Quer pedir a prévia?'});
 
  /* 11. prazo (antes de preço: "quanto tempo" não é "quanto custa") */
  if(phrase('quanto tempo','em quanto tempo','tempo leva','fica pronto','fica pronta')||has('prazo','demora','demorar'))
   return say('A prévia sai rápido, montada com o que já tem no seu Instagram. Depois do seu ok, o Eduardo completa as informações e coloca no ar.\n\nO que mais demora é o negócio mandar foto, preço e informação quando ele pede — não vou te prometer dia exato sem ver seu material. Quer adiantar pedindo a prévia?',
-   {topico:'prazo',pendente:'previa',simples:'A prévia sai rápido com o material do seu Instagram. Prazo exato depende das fotos e informações do negócio.'});
+   {topico:'prazo',pendente:'previa',simples:'A prévia sai rápido com o material do seu Instagram. Prazo exato depende das fotos e informações do negócio.',
+    alt:'Segue o mesmo caminho: prévia rápida com seu material, e o prazo final depende das fotos e informações que você mandar. Quer adiantar pedindo a prévia?'});
 
  /* 12. preço ("quanto é?" sozinho = preço do serviço, com contexto) */
  if(phrase('quanto custa','quanto e','qual o preco','qual o valor','quanto fica','quanto sai')||has('preco','custa','custo','valor','mensalidade','investimento','orcamento'))
@@ -1096,7 +1299,7 @@ function answer(q){
   return say('Serve sim — '+a+' é justamente onde a cliente pergunta preço, horário e disponibilidade fora de hora, e hoje fica esperando você responder.\n\nCom a estrutura, ela vê tudo na sua página, o atendimento responde na hora e o pedido ou agendamento chega organizado no seu WhatsApp.\n\nQuer ver uma prévia com a cara do seu negócio? É sem compromisso.',
    {topico:'area',pendente:'previa',simples:'Pra '+a+', a cliente vê preço e informação na página, é atendida na hora e o pedido chega no seu WhatsApp.'});
  }
- if(MEM.pendente==='area'&&palavras.length>=1&&!topicoNaFrase){
+ if(MEM.pendente==='area'&&palavras.length>=1&&palavras.length<=4&&!bruto.includes('?')&&!topicoNaFrase){
   MEM.area=bruto.replace(/[.!?]+$/,'');
   return say('Entendi, '+MEM.area+'. Onde cliente pergunta preço e horário antes de fechar, a estrutura ajuda: página própria com suas informações, atendimento respondendo na hora e pedido organizado no seu WhatsApp.\n\nQuer que o Eduardo monte uma prévia pra você testar? Sem compromisso.',
    {topico:'area',pendente:'previa',simples:'Pra '+MEM.area+', o atendimento responde na página e o pedido chega organizado no seu WhatsApp.'});
