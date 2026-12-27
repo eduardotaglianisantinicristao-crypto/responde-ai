@@ -2063,5 +2063,153 @@ details[open] p{animation:faqIn .34s var(--ease) both}
 })();
 </script>
 
+<style id="menu-2712">
+/* ===== menu 27/12/2026: mata o tremor e deixa a folha sofisticada =====
+   Causa do tremor (prints do Eduardo no navegador interno do Instagram):
+   o menu abria sem travar a página atrás. Ao rolar o menu, a rolagem
+   vazava pra página (scroll chaining), o onScroll repintava fundo/orbes/
+   progresso, o scrollspy trocava o item ativo (a seta laranja pulava de
+   item) e o véu com backdrop-filter borrava tudo isso de novo a cada
+   quadro — com a barra do Instagram mostrando/escondendo e o 100dvh
+   recalculando junto. Correção aditiva: trava o fundo, véu sólido sem
+   blur, painel em camada própria, item ativo discreto, lista fina. */
+
+/* fundo travado e quieto enquanto o menu está aberto */
+html.menu-open,body.menu-open{overflow:hidden;overscroll-behavior:none}
+body.menu-open .marquee div{animation-play-state:paused}
+body.menu-open .dot{animation:none}
+body.menu-open header{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.menu-open .stickycta,body.menu-open .chatbtn{visibility:hidden}
+
+/* véu sólido, sem blur repintando a página animada atrás */
+.drawer .veil{background:rgba(6,5,4,.78);backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .3s ease}
+
+/* folha: camada própria, altura estável, acabamento fino */
+.drawer .panel{
+ top:0;bottom:0;height:auto;min-height:100svh;
+ width:min(344px,88vw);padding:24px 24px calc(22px + env(safe-area-inset-bottom));
+ transform:translate3d(-104%,0,0);transition:transform .42s var(--ease);
+ will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+ background:linear-gradient(172deg,#1b140e 0%,#120e0a 52%,#0d0b08 100%);
+ border-right:1px solid rgba(255,162,94,.22);
+ box-shadow:28px 0 70px rgba(0,0,0,.62)}
+.drawer .panel::-webkit-scrollbar{display:none}
+.drawer.open .panel{transform:translate3d(0,0,0)}
+.drawer .panel:before{display:none}
+.drawer .panel:after{width:1px;background:linear-gradient(180deg,rgba(255,162,94,.5),rgba(255,162,94,.12) 46%,transparent 86%)}
+
+/* cabeçalho da folha: contido */
+.drawer .dhead{align-items:center;padding-bottom:17px;border-bottom:1px solid rgba(246,239,227,.09)}
+.drawer .panel:focus{outline:none}
+.drawer .dmark{width:42px;height:42px;border-radius:13px;box-shadow:0 10px 24px rgba(255,90,31,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.drawer .dmark svg{width:22px;height:22px}
+.drawer .dbrand b{font-size:19px}
+.drawer .dbrand small{margin-top:4px}
+.drawer .x{width:44px;height:44px;background:transparent;border-color:rgba(246,239,227,.14);backdrop-filter:none;-webkit-backdrop-filter:none}
+.drawer .x:hover{transform:none;border-color:rgba(255,162,94,.55)}
+.drawer .x:active{transform:scale(.96)}
+
+/* status: texto fino, sem pílula pesada */
+.drawer .dstatus{margin:14px 0 2px;padding:0;border:0;background:none;font-size:12.5px;color:#9fe8b4}
+.drawer .dstatus .dot{width:7px;height:7px;box-shadow:none}
+
+/* lista: linhas finas com respiro, sem cartão em cada item */
+.drawer nav{gap:0;margin-top:10px}
+.drawer .mlink{
+ padding:11px 4px;gap:14px;border:0;border-bottom:1px solid rgba(246,239,227,.07);
+ background:none;border-radius:0;box-shadow:none;min-height:60px;
+ opacity:1;transform:none;
+ transition:background .22s ease,color .22s ease}
+.drawer .mlink:last-child{border-bottom:0}
+.drawer.open .mlink{animation:mlinkIn .38s var(--ease) both}
+.drawer.open .mlink:nth-child(1){animation-delay:.04s}
+.drawer.open .mlink:nth-child(2){animation-delay:.08s}
+.drawer.open .mlink:nth-child(3){animation-delay:.12s}
+.drawer.open .mlink:nth-child(4){animation-delay:.16s}
+.drawer.open .mlink:nth-child(5){animation-delay:.2s}
+.drawer.open .mlink:nth-child(6){animation-delay:.24s}
+.drawer.open .mlink:nth-child(7){animation-delay:.28s}
+@keyframes mlinkIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.drawer .mlink:hover,.drawer .mlink:focus-visible{
+ background:linear-gradient(90deg,rgba(255,162,94,.07),transparent 78%);
+ border-color:rgba(246,239,227,.07);box-shadow:none;outline:none}
+.drawer .mlink:focus-visible{outline:2px solid rgba(255,162,94,.7);outline-offset:-2px;border-radius:10px}
+.drawer .mlink:active{background:rgba(255,162,94,.1)}
+.drawer .mic{
+ width:40px;height:40px;border-radius:12px;background:rgba(255,162,94,.07);
+ border:1px solid rgba(255,162,94,.16);box-shadow:none}
+.drawer .mic svg{width:20px;height:20px;stroke-width:1.6;color:var(--laranja2)}
+.drawer .mlink .n{font-size:9px;color:rgba(171,154,125,.8)}
+.drawer .mlink .t{font-size:16.5px;font-weight:600;color:var(--osso)}
+.drawer .msub{font-size:12.5px;color:var(--muted2)}
+.drawer .mlink .arr{
+ width:auto;height:auto;border:0;border-radius:0;background:none;
+ color:rgba(171,154,125,.75);font-size:15px;transition:transform .22s var(--ease),color .22s}
+.drawer .mlink:hover .arr{color:var(--laranja2);background:none;transform:translateX(2px)}
+
+/* item ativo discreto: ponto fino + ícone aceso, sem seta laranja pulando */
+.drawer .mlink{position:relative}
+.drawer .mlink.active{
+ background:linear-gradient(90deg,rgba(255,90,31,.1),transparent 80%);
+ border-color:rgba(246,239,227,.07)}
+.drawer .mlink.active:before{
+ content:"";position:absolute;left:-24px;top:50%;width:3px;height:26px;
+ transform:translateY(-50%);border-radius:0 3px 3px 0;
+ background:linear-gradient(180deg,var(--laranja),var(--ambar))}
+.drawer .mlink.active .t{color:var(--osso)}
+.drawer .mlink.active .mic{background:rgba(255,90,31,.14);border-color:rgba(255,162,94,.4)}
+.drawer .mlink.active .mic svg{color:var(--ambar)}
+.drawer .mlink.active .arr{color:var(--ambar);background:none}
+
+/* CTA e contatos: mesmo conteúdo, acabamento quieto */
+.drawer .dcta{margin-top:18px;min-height:54px;font-size:14.5px;backdrop-filter:none;-webkit-backdrop-filter:none}
+.drawer .dfoot{padding-top:18px}
+.drawer .dfoot .rule{background:rgba(246,239,227,.09);margin-bottom:12px}
+.drawer .crow{padding:6px 2px;font-size:13px;gap:11px}
+.drawer .crow svg{width:16px;height:16px;color:var(--muted2)}
+.drawer .dnote{margin-top:12px;font-size:9px;line-height:1.85;color:rgba(171,154,125,.85)}
+
+@media(prefers-reduced-motion:reduce){
+ .drawer .panel,.drawer .veil{transition:none}
+ .drawer.open .mlink{animation:none}
+}
+</style>
+<script id="menu-2712-js">
+/* menu 27/12/2026: trava o fundo enquanto o menu está aberto (mata o
+   tremor), foco entra no menu e volta pro botão ao fechar. Não toca em
+   itens, âncoras, scrollspy nem contatos — só soma comportamento. */
+(function(){
+  var drawer=document.getElementById('drawer');
+  var openBtn=document.getElementById('openDrawer');
+  var closeBtn=document.getElementById('closeDrawer');
+  if(!drawer||!openBtn) return;
+  var panel=drawer.querySelector('.panel');
+  if(panel){panel.setAttribute('aria-modal','true');panel.setAttribute('tabindex','-1');}
+  var was=false,lastY=0,nav=false;
+  drawer.querySelectorAll('.panel a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(){nav=true;setTimeout(function(){nav=false;},600);});
+  });
+  function sync(){
+    var open=drawer.classList.contains('open');
+    if(open===was) return;
+    was=open;
+    if(open){
+      lastY=window.scrollY;
+      document.documentElement.classList.add('menu-open');
+      document.body.classList.add('menu-open');
+      if(panel){panel.scrollTop=0;setTimeout(function(){panel.focus({preventScroll:true});},60);}
+    }else{
+      document.documentElement.classList.remove('menu-open');
+      document.body.classList.remove('menu-open');
+      if(Math.abs(window.scrollY-lastY)>2&&!nav)window.scrollTo(0,lastY);
+      if(!nav)openBtn.focus({preventScroll:true});
+    }
+  }
+  new MutationObserver(sync).observe(drawer,{attributes:true,attributeFilter:['class']});
+  sync();
+})();
+</script>
+
 </body>
 </html>
