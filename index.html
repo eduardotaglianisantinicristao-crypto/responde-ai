@@ -1839,5 +1839,93 @@ setTimeout(()=>{if(!greeted&&!chat.classList.contains('open')&&!REDUCED){documen
   });
 })();
 </script>
+
+<style id="chat-ux-2612">
+/* ===== chat-ux 26/12/2026: conversa em tela cheia no celular ===== */
+
+/* desktop: painel generoso */
+.chat{width:min(440px,calc(100vw - 32px));height:min(720px,calc(100dvh - 32px));right:16px;bottom:16px}
+.chat .top{padding:16px 18px}
+.chat .top b{font-size:16px}
+.chat .top small{font-size:12.5px}
+.chat .top .x{width:44px;height:44px;align-items:center;justify-content:center;border-radius:50%;background:rgba(246,239,227,.06)}
+.chat .top .x svg{width:19px;height:19px}
+.msgs{padding:18px 16px;gap:11px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bub{max-width:86%;padding:12px 15px;font-size:15.5px;line-height:1.58}
+.quick{padding:2px 16px 12px;gap:8px}
+.quick button{padding:10px 15px;font-size:13.5px}
+.chat form{padding:12px 14px calc(12px + env(safe-area-inset-bottom));align-items:center}
+.chat input{min-height:52px;padding:14px 18px;font-size:16px}
+.chat form button{width:52px;height:52px}
+.chat form button svg{width:20px;height:20px}
+/* celular: conversa em tela cheia, como app de mensagem */
+@media(max-width:700px){
+ .chat,body.has-sticky .chat{left:0;right:0;top:0;bottom:0;width:100vw;height:100dvh;max-height:none;border:0;border-radius:0}
+ .chat.open{animation:chatUp .32s var(--ease)}
+ .chat .top{padding:calc(12px + env(safe-area-inset-top)) 16px 12px}
+ .msgs{padding:16px 14px}
+ .bub{max-width:88%}
+ body:has(.chat.open) .chatbtn,body:has(.chat.open) .stickycta{display:none!important}
+}
+@keyframes chatUp{from{opacity:.4;transform:translateY(46px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.chat.open{animation:none}}
+
+</style>
+<script>window.__chatUx={panel:'.chat',msgs:'#msgs',input:'#chatInput',openClass:'open',close:'#chatClose'};</script>
+<script id="chat-ux-2612-js">
+/* chat-ux 26/12/2026: teclado nao esconde a conversa, rolagem ate o fim,
+   trava o fundo no celular, Esc fecha. Nao toca na logica do atendimento. */
+(function(){
+  var cfg=window.__chatUx; if(!cfg) return;
+  var panel=document.querySelector(cfg.panel), msgs=document.querySelector(cfg.msgs),
+      input=document.querySelector(cfg.input);
+  if(!panel||!msgs) return;
+  function isOpen(){
+    if(cfg.sheet){var s=document.querySelector(cfg.sheet);
+      return !!s&&(s.classList.contains('open')||getComputedStyle(s).display!=='none');}
+    return cfg.openClass?panel.classList.contains(cfg.openClass)
+                        :getComputedStyle(panel).display!=='none';}
+  function toBottom(){requestAnimationFrame(function(){msgs.scrollTop=msgs.scrollHeight;});}
+  function fit(){
+    if(!window.visualViewport) return;
+    if(isOpen()&&window.innerWidth<=700){
+      panel.style.height=window.visualViewport.height+'px';
+      panel.style.top=window.visualViewport.offsetTop+'px';
+      toBottom();
+    }else{panel.style.height='';panel.style.top='';}
+  }
+  if(window.visualViewport){
+    visualViewport.addEventListener('resize',fit);
+    visualViewport.addEventListener('scroll',fit);
+  }
+  if(input){
+    input.setAttribute('enterkeyhint','send');
+    input.addEventListener('focus',function(){setTimeout(function(){fit();toBottom();},60);});
+  }
+  var was=false;
+  function sync(){
+    var open=isOpen();
+    if(open!==was){
+      was=open;
+      if(open){
+        if(window.innerWidth<=700)document.documentElement.style.overflow='hidden';
+        fit(); toBottom();
+        if(input&&window.innerWidth>700)setTimeout(function(){input.focus();},120);
+      }else{
+        document.documentElement.style.overflow='';
+        panel.style.height='';panel.style.top='';
+      }
+    }
+  }
+  new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['class','style']});
+  if(cfg.sheet){var sh=document.querySelector(cfg.sheet);
+    if(sh)new MutationObserver(sync).observe(sh,{attributes:true,attributeFilter:['class','style']});}
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&isOpen()&&cfg.close){var b=document.querySelector(cfg.close);if(b)b.click();}
+  });
+  sync();
+})();
+</script>
+
 </body>
 </html>
